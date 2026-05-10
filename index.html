@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Feliz Dia de las Madres</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, serif;
+      background:
+        radial-gradient(circle at top left, rgba(255, 188, 95, 0.35), transparent 32%),
+        linear-gradient(rgba(5, 10, 30, 0.62), rgba(89, 48, 24, 0.58)),
+        url("walleve.jpg");
+      background-size: cover;
+      background-position: center;
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      overflow-x: hidden;
+    }
+
+    .box {
+      background: rgba(9, 16, 36, 0.42);
+      backdrop-filter: blur(8px);
+      padding: 32px;
+      border-radius: 18px;
+      max-width: 560px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.34);
+      animation: fadeIn 1.2s ease;
+      z-index: 2;
+      border: 1px solid rgba(255, 220, 160, 0.22);
+    }
+
+    h1 {
+      font-size: 40px;
+      margin: 0 0 16px;
+      font-weight: normal;
+      color: #ffe8b5;
+    }
+
+    p {
+      font-size: 18px;
+      line-height: 1.6;
+    }
+
+    button {
+      margin-top: 16px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-family: Georgia, serif;
+      background: #ffe8b5;
+      color: #4b2d17;
+      font-size: 15px;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      opacity: 0.9;
+    }
+
+    #hiddenMessage {
+      display: none;
+      margin-top: 24px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    .plant-emoji {
+  font-size: 52px;
+  margin-bottom: 8px;
+  animation: plantPop 0.9s ease forwards;
+}
+
+@keyframes plantPop {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.5);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+
+    .star {
+      position: fixed;
+      color: rgba(255, 232, 181, 0.85);
+      font-size: 20px;
+      animation: twinkle 2.5s infinite ease-in-out;
+      z-index: 1;
+    }
+
+    .star.one {
+      top: 14%;
+      left: 16%;
+      animation-delay: 0s;
+    }
+
+    .star.two {
+      top: 24%;
+      right: 18%;
+      animation-delay: 0.8s;
+    }
+
+    .star.three {
+      bottom: 18%;
+      left: 12%;
+      animation-delay: 1.4s;
+    }
+
+    @keyframes growStem {
+      to {
+        height: 58px;
+      }
+    }
+
+    @keyframes growLeaf {
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+
+    @keyframes twinkle {
+      0%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+      }
+
+      50% {
+        opacity: 1;
+        transform: scale(1.15);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(12px);
+      }
+
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 500px) {
+      .box {
+        padding: 26px;
+      }
+
+      h1 {
+        font-size: 32px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="star one">*</div>
+  <div class="star two">*</div>
+  <div class="star three">*</div>
+
+  <audio id="music" loop>
+    <source src="walleve.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="box">
+    <h1>Feliz Dia de las Madres</h1>
+
+    <p>
+      En un universo gigante,<br>
+      siempre habrá una parte de mi conectada a usted.
+    </p>
+
+    <button onclick="playMusic()">poner la cancion</button>
+    <br>
+
+    <button onclick="showMessage()">abrir el mensajito</button>
+
+    <div id="hiddenMessage">
+  <div class="plant-emoji">🌱</div>
+
+  <p>
+    Puede que no siempre nos entendamos, pero aún así quería agradecerle
+    por todo que ha hecho y desearle un feliz Día de la Madre.
+    La quiero mucho.
+  </p>
+</div>
+    <p class="small">
+      hecho con amor, de su pequeña Wall-E.
+    </p>
+  </div>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById("music");
+      music.play();
+    }
+
+    function showMessage() {
+      document.getElementById("hiddenMessage").style.display = "block";
+    }
+  </script>
+</body>
+</html>
